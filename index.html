@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXTCAMPUS — Smart Campus. Safer Students. · BITM</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cinematic Aurora (Central · Grain) Hero Intro Splash Overlay -->
+  <div id="intro-overlay" class="intro-overlay hero" role="dialog" aria-label="NEXTCAMPUS Intro">
+    <div class="intro-content hero-content">
+      <div class="intro-logo-wrap">
+        <img src="nextcampus-logo.svg" alt="NEXTCAMPUS Logo" class="intro-logo-img" style="width:140px;box-shadow:none" />
+      </div>
+      <h1 class="intro-title" id="intro-title">NEXTCAMPUS</h1>
+      <p class="intro-sub">SMART CAMPUS. SAFER STUDENTS. · BITM</p>
+
+      <div id="admin-login-card" class="admin-login-card">
+        <div class="admin-login-badge">ADMIN HUB LOGIN</div>
+        <form id="admin-login-form" class="admin-login-form" autocomplete="on">
+          <div class="admin-login-field">
+            <label for="login-email">Gmail / Username</label>
+            <input id="login-email" type="email" required placeholder="nextcampus@gmail.com" autocomplete="username" />
+          </div>
+          <div class="admin-login-field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter password" autocomplete="current-password" />
+          </div>
+          <div id="login-error" class="admin-login-error hidden"></div>
+          <button type="submit" class="intro-enter-btn admin-login-submit">
+            Sign In to Admin Hub <span class="intro-btn-dot"></span>
+          </button>
+        </form>
+      </div>
+
+      <button type="button" id="btn-enter-dashboard" class="intro-enter-btn hidden">
+        Enter Dashboard <span class="intro-btn-dot"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="nextcampus-logo.svg" alt="NEXTCAMPUS Logo" class="brand-logo-img" style="width:72px;box-shadow:none" />
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" data-tab="alerts" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+          <span class="nav-badge badge-danger hidden" id="nav-sos-count">0</span>
+        </button>
+
+        <button class="nav-item nav-campus" data-tab="checkout" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Checkout</span>
+        </button>
+
+        <button class="nav-item" data-tab="students" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Students</span>
+        </button>
+
+        <button class="nav-item" data-tab="history" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle" type="button" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="theme-label">Theme</span>
+        </button>
+        <button class="theme-toggle" id="btn-admin-logout" type="button" title="Sign out of Admin Hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span class="theme-label">Logout</span>
+        </button>
+        <div class="bitm-crest-footer">
+          <img src="nextcampus-logo.svg" alt="BITM NextCampus Logo" class="bitm-footer-logo" style="width:52px;box-shadow:none" />
+          <div class="bitm-wordmark">BITM</div>
+          <div class="bitm-sub">Ballari</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Cinematic Header -->
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 class="hero-title"><span class="brand-white">NEXT</span><span class="brand-blue">CAMPUS</span></h1>
+          <p class="hero-sub">SMART CAMPUS. SAFER STUDENTS. · BITM Campus (<span class="mono" id="hdr-coords">15.1684, 76.8504</span>)</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline" id="btn-replay-intro" type="button" title="Replay Cinematic Intro">✦ Intro</button>
+          <div class="status-online-pill">
+            <span class="dot-online"></span> System Online
+          </div>
+          <div class="live-clock" id="live-clock">--:--:--</div>
+          <button class="btn btn-sm btn-danger" id="btn-test-sos" type="button">
+            <span class="btn-dot"></span> Test SOS
+          </button>
+        </div>
+      </header>
+
+      <!-- Glowing SOS ALERT Banner -->
+      <section class="sos-banner hidden motion-in" id="sos-banner" role="alert">
+        <div class="sos-banner-left">
+          <span class="sos-tri">!</span>
+          <div>
+            <span class="sos-banner-title" id="sos-banner-title">SOS ALERT!</span>
+            <span class="sos-banner-sub" id="sos-banner-sub">Student has triggered an emergency</span>
+          </div>
+        </div>
+        <div class="sos-banner-actions">
+          <span class="dup-counter hidden" id="sos-dup-badge">Duplicates: 0</span>
+          <span class="time-pill" id="sos-time-pill">Time: --:--:--</span>
+          <button class="btn btn-sm btn-amber" id="banner-ack-btn" type="button">Acknowledge</button>
+          <button class="btn btn-sm btn-ghost-light" id="banner-resolve-btn" type="button">Resolve</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: HOME (Full-Width Live Location Map; Student Info Pops Up on SOS) -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="card glass-card motion-card map-card-home">
+          <div class="card-header">
+            <div class="title-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                <line x1="8" y1="2" x2="8" y2="18"/>
+                <line x1="16" y1="6" x2="16" y2="22"/>
+              </svg>
+              <h2 class="card-title">Live Location Map · BITM Campus</h2>
+            </div>
+            <div class="map-mode-switch" role="group" aria-label="Map Mode">
+              <button class="mm-btn" data-mode="street" type="button">Map</button>
+              <button class="mm-btn active" data-mode="satellite" type="button">Satellite</button>
+            </div>
+          </div>
+
+          <div class="map-stage full-home-map" id="map-stage">
+            <div id="maplibre-map"></div>
+
+            <!-- Floating Student Pin Pill -->
+            <div class="floating-sos-pill hidden" id="floating-sos-pill">
+              <span class="fsp-dot"></span>
+              <div>
+                <div class="fsp-name" id="fsp-name">—</div>
+                <div class="fsp-coords mono" id="fsp-coords">—</div>
+              </div>
+            </div>
+
+            <!-- Horizontal Zoom, Rotate, Tilt & Fullscreen Controls -->
+            <div class="map-zoom-stack" id="map-zoom-stack">
+              <button class="gm-ctrl-btn" id="btn-fullscreen" type="button" title="Fullscreen Map">⛶</button>
+              <button class="gm-ctrl-btn" id="btn-tilt" type="button" title="Toggle 3D Tilt">3D</button>
+              <button class="gm-ctrl-btn" id="btn-rot-left" type="button" title="Rotate Left">↺</button>
+              <button class="gm-ctrl-btn" id="btn-rot-right" type="button" title="Rotate Right">↻</button>
+              <button class="gm-ctrl-btn" id="btn-recenter" type="button" title="Reset North & Center">◎</button>
+              <button class="gm-ctrl-btn" id="btn-zoom-in" type="button" title="Zoom in">+</button>
+              <button class="gm-ctrl-btn" id="btn-zoom-out" type="button" title="Zoom out">−</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Idle Campus Status Strip (Shown below Map when no active SOS) -->
+        <div class="home-status-strip" id="home-status-strip">
+          <div class="card glass-card hss-card">
+            <div class="hss-label">Registered Students</div>
+            <div class="hss-val mono" id="hss-students-count">—</div>
+            <div class="hss-sub">Active LoRa ID Cards</div>
+          </div>
+          <div class="card glass-card hss-card">
+            <div class="hss-label">Gate Checkout · Out</div>
+            <div class="hss-val mono" id="hss-out-count">0</div>
+            <div class="hss-sub">Currently outside campus</div>
+          </div>
+          <div class="card glass-card hss-card">
+            <div class="hss-label">Control Hub (433 MHz)</div>
+            <div class="hss-val" style="color:var(--mint-bright)">Listening</div>
+            <div class="hss-sub">USB Serial 115200 baud</div>
+          </div>
+          <div class="card glass-card hss-card">
+            <div class="hss-label">Last Emergency</div>
+            <div class="hss-val" id="hss-last-sos">All Clear</div>
+            <div class="hss-sub" id="hss-last-sos-sub">No active SOS alerts</div>
+          </div>
+        </div>
+
+        <!-- SOS Student Info & Google Maps Rescue QR (Directly below Map on SOS & Ack) -->
+        <div class="card glass-card ack-dock-card hidden motion-card" id="ack-dock-card">
+          <div class="ack-dock-grid">
+            <div class="ack-dock-student">
+              <div class="avatar-circle" id="dock-avatar">SB</div>
+              <div class="profile-kv">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
+                  <strong style="font-size:16px" id="dock-name">—</strong>
+                  <span class="status-pill status-active" id="dock-status-pill">ACTIVE SOS</span>
+                </div>
+                <div><span>USN :</span> <strong class="mono" id="dock-roll">—</strong> · <span class="residency-chip" id="dock-residency">Hosteller</span></div>
+                <div><span>Branch / Sem / Year :</span> <strong id="dock-dept">—</strong> · <strong id="dock-sem">—</strong> · <strong id="dock-year">—</strong></div>
+                <div><span>Room / Bed :</span> <strong id="dock-room">—</strong></div>
+                <div><span>Student Mobile :</span> <strong class="mono" id="dock-phone">—</strong> · <span>Parent :</span> <strong class="mono" id="dock-parent">—</strong></div>
+              </div>
+            </div>
+
+            <div class="ack-dock-loc">
+              <div class="geo-label">Google Maps Live Location</div>
+              <div class="loc-coords mono" style="margin:4px 0">Lat : <strong id="dock-lat">—</strong> · Lon : <strong id="dock-lon">—</strong></div>
+              <div class="loc-zone" id="dock-zone">Near BITM Campus</div>
+              <a id="dock-gmaps-link" href="#" target="_blank" rel="noopener" class="gmaps-direct-link" style="margin-top:6px">Open in Google Maps ↗</a>
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-amber" id="dock-ack-btn" type="button">Acknowledge</button>
+                <button class="btn btn-sm btn-success-outline" id="dock-resolve-btn" type="button">Resolve Emergency</button>
+              </div>
+            </div>
+
+            <div class="ack-dock-qr">
+              <div class="qr-frame" id="dock-qr-container"></div>
+              <div class="qr-hint-title" style="margin-top:6px;font-size:12px">Scan for Google Maps</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ALERTS & CALIBRATION -->
+      <section class="tab-panel" id="tab-alerts">
+        <div class="alerts-grid">
+          <div class="card glass-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Campus GPS Calibration (BITM)</h2>
+                <p class="card-subtitle">Defaulted to BITM Google Maps coordinates (15.168415, 76.850446)</p>
+              </div>
+            </div>
+            <div class="coord-bar">
+              <div class="coord-inputs">
+                <label class="coord-field">
+                  <span>Centre Lat</span>
+                  <input type="number" step="0.000001" id="centre-lat" value="15.168415" />
+                </label>
+                <label class="coord-field">
+                  <span>Centre Lon</span>
+                  <input type="number" step="0.000001" id="centre-lon" value="76.850446" />
+                </label>
+              </div>
+              <div class="coord-btns">
+                <button class="btn btn-sm btn-secondary" id="btn-set-centre" type="button">Set campus centre</button>
+                <button class="btn btn-sm btn-outline" id="btn-use-location" type="button">Use my location</button>
+                <button class="btn btn-sm btn-mint" id="btn-reset-bitm" type="button">Reset to BITM</button>
+              </div>
+              <span class="coord-note" id="coord-status">Persisted in SQLite database.</span>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="card-header compact">
+              <h2 class="card-title">LoRa Packet Stream</h2>
+              <span class="sim-mini">433 MHz</span>
+            </div>
+            <ul class="packet-log" id="packet-log">
+              <li class="log-item muted">Connected to Flask + SQLite backend. Listening for LoRa packets...</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CHECKOUT (Separate from Alerts) -->
+      <section class="tab-panel" id="tab-checkout">
+        <div class="card glass-card campus-card">
+          <div class="card-header wrap">
+            <div>
+              <h2 class="card-title">Gate Checkout Scanner</h2>
+              <p class="card-subtitle">Scan student ID-card QR directly here → Choose Accept or Deny → View verified student details</p>
+            </div>
+            <button class="btn btn-mint" id="btn-toggle-checkout-cam" type="button">Start Camera</button>
+          </div>
+
+          <div class="co-alerts-split">
+            <!-- Inline Live QR Scanner (Replaces static QR boxes) -->
+            <div class="co-inline-scanner">
+              <div class="cam-box" style="margin:0;max-width:340px">
+                <video id="co-video" autoplay playsinline muted></video>
+                <div class="cam-hint" id="co-cam-status">Click "Start Camera" or hold QR to webcam</div>
+              </div>
+              <form id="co-manual-form" class="gate-input-row" style="margin-top:10px">
+                <input type="text" id="co-manual-input" class="mono" placeholder="Or scan/type ID (NEXTCAMPUS:ID:STU001:23ECE056)" />
+                <button type="submit" class="btn btn-sm btn-secondary">Check</button>
+              </form>
+              <div class="pass-chips" style="margin-top:8px">
+                <button type="button" class="pass-chip" id="btn-test-sanjana">Test Scan: Sanjana B (23ECE056)</button>
+                <button type="button" class="pass-chip" id="btn-test-ameena">Test Scan: Ameena (23ECE062)</button>
+              </div>
+            </div>
+
+            <!-- Accepted Student Details Card (Shown after Accept) -->
+            <div class="card hidden" id="co-accepted-card" style="flex:1;border-left:4px solid var(--mint)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <strong style="font-size:16px;color:var(--mint-bright)">Checkout Accepted · Student Details</strong>
+                <span class="gate-status-badge gs-OUT">ALLOWED · OUT</span>
+              </div>
+              <div class="profile-kv" id="co-accepted-info"></div>
+            </div>
+          </div>
+
+          <div class="divider-line"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student (USN)</th>
+                  <th>Branch / Sem</th>
+                  <th>Out Time</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-checkout-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STUDENTS REGISTRY -->
+      <section class="tab-panel" id="tab-students">
+        <div class="card glass-card">
+          <div class="card-header wrap">
+            <div>
+              <h2 class="card-title">Registered Students (BITM · Pico LoRa Nodes)</h2>
+              <p class="card-subtitle">17 preloaded students (STU001–STU017). Duplicate USNs blocked.</p>
+            </div>
+            <div class="students-toolbar">
+              <input type="search" id="student-search" class="search-input" placeholder="Search name, roll, dept, Pico..." />
+              <button class="btn btn-mint" id="btn-add-student" type="button">+ Add Student</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student Name</th>
+                  <th>USN</th>
+                  <th>Branch / Sem / Year</th>
+                  <th>Pico</th>
+                  <th>Student Mobile</th>
+                  <th>Parent Mobile</th>
+                  <th>Residency</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HISTORY -->
+      <section class="tab-panel" id="tab-history">
+        <div class="card glass-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">SOS Incident History</h2>
+              <p class="card-subtitle">Full audit log stored in SQLite</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Pico Node</th>
+                  <th>Location / Zone</th>
+                  <th>Coordinates</th>
+                  <th>Duplicates</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Accept / Deny Decision Modal (Opens immediately after QR scan) -->
+  <div class="modal-backdrop hidden" id="checkout-decision-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:420px">
+      <h3 style="margin:0 0 6px">QR Scanned · Grant Checkout?</h3>
+      <p id="co-decision-summary" style="margin:0 0 14px;color:var(--text-muted)">Student detected.</p>
+      <div class="alert-actions">
+        <button type="button" id="co-btn-accept" class="btn btn-mint">Accept</button>
+        <button type="button" id="co-btn-deny" class="btn btn-danger">Deny</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS Student Information Popup Modal (Auto-opens when Pico SOS arrives) -->
+  <div class="modal-backdrop hidden" id="sos-popup-modal" role="dialog" aria-modal="true">
+    <div class="modal-card sos-popup-card">
+      <div class="card-header" style="margin-bottom:10px">
+        <div class="title-with-icon">
+          <span class="sos-tri">!</span>
+          <h3 style="margin:0">Emergency Student Information</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="status-pill status-active" id="alert-status-pill">ACTIVE SOS</span>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-close-sos-popup">✕</button>
+        </div>
+      </div>
+
+      <div class="student-profile-row">
+        <div class="avatar-circle" id="alert-avatar">SB</div>
+        <div class="profile-kv">
+          <div><span>Name :</span> <strong id="alert-student-name">—</strong></div>
+          <div><span>USN :</span> <strong class="mono" id="alert-roll">—</strong> · <span class="residency-chip" id="alert-residency">Hosteller</span></div>
+          <div><span>Branch / Sem / Year :</span> <strong id="alert-dept">—</strong> · <strong id="alert-sem">—</strong> · <strong id="alert-year">—</strong></div>
+          <div><span>Room / Bed :</span> <strong id="alert-room">—</strong></div>
+          <div><span>Student Mobile :</span> <strong class="mono" id="alert-phone">—</strong></div>
+          <div><span>Parent Mobile :</span> <strong class="mono" id="alert-parent-phone">—</strong></div>
+          <div><span>LoRa Node :</span> <strong class="mono" id="alert-device">—</strong></div>
+        </div>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="loc-block">
+        <div class="loc-coords mono">Lat : <strong id="alert-lat">—</strong> · Lon : <strong id="alert-lon">—</strong></div>
+        <div class="loc-zone" id="alert-zone">Near BITM Campus</div>
+      </div>
+
+      <div class="qr-callout-row" id="geo-qr-box">
+        <div class="qr-frame" id="sos-qr-container"></div>
+        <div class="qr-hint-card">
+          <div class="qr-hint-title">Guard Rescue QR</div>
+          <p>Scan with any phone camera to open exact GPS in Google Maps.</p>
+          <a id="open-gmaps-link" href="#" target="_blank" rel="noopener" class="gmaps-direct-link">Open in Google Maps ↗</a>
+          <div class="tele-mini">RSSI: <span class="mono" id="alert-rssi">—</span> · Dups: <strong id="alert-dups">0</strong></div>
+        </div>
+      </div>
+
+      <div class="alert-actions">
+        <button class="btn btn-amber" id="btn-acknowledge" type="button">Acknowledge</button>
+        <button class="btn btn-success-outline" id="btn-resolve" type="button">Resolve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Resolve SOS) -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Resolve Active SOS?</h3>
+      <p id="confirm-modal-text">Confirm that the student is safe and the emergency has been cleared.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm" type="button">Confirm Resolve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Pass / Request Modal -->
+  <div class="modal-backdrop hidden" id="leave-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>New Campus Out Pass / Request</h3>
+      <form id="leave-form" class="stack-form">
+        <label class="field">
+          <span>Student</span>
+          <select id="leave-student" required></select>
+        </label>
+        <label class="field">
+          <span>Reason</span>
+          <input type="text" id="leave-reason" placeholder="e.g. Medical Checkup" required />
+        </label>
+        <label class="field">
+          <span>Destination</span>
+          <input type="text" id="leave-dest" placeholder="e.g. Ballari City" required />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="leave-auto-approve" checked />
+          <span>Warden Instant Approve (generate QR token)</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="leave-modal-cancel" type="button">Cancel</button>
+          <button class="btn btn-mint" type="submit">Create Pass</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Add/Edit Modal -->
+  <div class="modal-backdrop hidden" id="student-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="student-modal-title">Add Student</h3>
+      <form id="student-form" class="stack-form">
+        <input type="hidden" id="edit-stu-id" />
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" id="stu-name" required />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>USN / Roll Number</span>
+            <input type="text" id="stu-roll" required />
+          </label>
+          <label class="field">
+            <span>Branch</span>
+            <select id="stu-dept" required>
+              <option value="ECE">ECE</option>
+              <option value="CSE">CSE</option>
+              <option value="EEE">EEE</option>
+              <option value="MECH">MECH</option>
+              <option value="CIVIL">CIVIL</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Semester</span>
+            <input type="text" id="stu-sem" placeholder="5th Sem" required />
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <input type="text" id="stu-year" placeholder="3rd Year" required />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Student Mobile</span>
+            <input type="tel" id="stu-phone" required />
+          </label>
+          <label class="field">
+            <span>Parent Mobile</span>
+            <input type="tel" id="stu-parent-phone" required />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Pico Device ID</span>
+            <input type="text" id="stu-pico" required />
+          </label>
+          <label class="field">
+            <span>Residency</span>
+            <select id="stu-residency">
+              <option value="Hosteller">Hosteller</option>
+              <option value="Day Scholar">Day Scholar</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-error hidden" id="student-form-error"></div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="stu-modal-cancel" type="button">Cancel</button>
+          <button class="btn btn-mint" type="submit">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin=""></script>
+  <script src="app.js"></script>
+  <script type="module">
+    import { mountPrismFlow } from "./prism-flow.js";
+
+    const SETTINGS = {"aspectRatio":1.777778,"background":[0,0,0],"durationSeconds":60,"maxPixelRatio":2,"pace":0.5,"params":{"balanceX":0,"balanceY":0,"bend":48,"chromaSplit":14,"cornerRadius":12,"curve":"line","curveDepth":0,"customColors":[[0.1922,0.7647,1],[0.0549,0.0667,0.5412],[0.5882,0.2549,0],[0.7255,0.9529,0.5412]],"effectArea":"core","form":"flow","formRotate":0,"formRound":35,"formSize":50,"formSpin":0,"frameShape":"rect","glow":43,"grainAmount":50,"grainDistortion":50,"grainEnabled":true,"grainDrift":35,"grainScale":70,"grainSoftness":50,"height":50,"inset":0,"lens":{"angle":2,"bias":1,"count":35,"dispersion":0,"dispersionColor":0.46,"dispersionShift":0.11,"enabled":false,"focusCenter":0.8,"focusEdges":1,"grainMixer":0,"grainOverlay":0,"imageX":0,"imageY":0,"lensBulge":0,"lensCircle":0,"noise":0,"noiseFrequency":0.25,"noiseOffset":0,"perspective":0.1,"spread":0.97,"swirl":-0.14},"lightTravel":80,"masks":[],"masksEnabled":true,"mode":"central","phase":31,"pointer":{"color":35,"enabled":false,"glow":25,"grain":50,"pull":40,"reach":35,"smoothing":45},"position":50,"refraction":49,"saturation":86,"secondaryMotion":38,"shading":0,"softness":70,"spectrum":"custom","speed":3,"spread":62,"surfaceGrain":true,"wobble":42},"pauseOffscreen":true,"respectReducedMotion":true,"startSeconds":24.1833};
+
+    const overlay = document.getElementById('intro-overlay');
+    const enterBtn = document.getElementById('btn-enter-dashboard');
+    const replayBtn = document.getElementById('btn-replay-intro');
+    const titleEl = document.getElementById('intro-title');
+
+    titleEl.innerHTML = [...titleEl.textContent]
+      .map((ch, i) => `<span class="intro-char" style="transition-delay:${(0.25 + i * 0.055).toFixed(3)}s">${ch}</span>`)
+      .join('');
+    requestAnimationFrame(() => overlay.classList.add('intro-animate'));
+
+    const box = document.createElement('div');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;background-color:rgb(0, 0, 0)';
+    overlay.prepend(box);
+    const player = mountPrismFlow(box, SETTINGS);
+
+    function openIntro() {
+      overlay.classList.remove('hidden', 'intro-exit');
+      player.setPaused(false);
+    }
+
+    function closeIntro() {
+      overlay.classList.add('intro-exit');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        player.setPaused(true);
+      }, 650);
+    }
+
+    window.__ncIntro = { open: openIntro, close: closeIntro };
+    enterBtn.addEventListener('click', closeIntro);
+    replayBtn.addEventListener('click', openIntro);
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" viewBox="0 0 200 200" role="img" aria-label="NextCampus mark: a cream ring with an aurora signal wave and a glowing node"><defs><linearGradient id="ringLg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E8B86A"></stop><stop offset="0.5" stop-color="#E89A8A"></stop><stop offset="1" stop-color="#5EC8E5"></stop></linearGradient></defs>
+<circle cx="100" cy="100" r="70" fill="none" stroke="#EFE8D6" stroke-width="14"></circle>
+<path d="M8 128 C60 150 120 60 192 70" fill="none" stroke="url(#ringLg)" stroke-width="9" stroke-linecap="round"></path>
+<circle cx="164" cy="66" r="12" fill="#5EC8E5"></circle>
+<circle cx="164" cy="66" r="20" fill="none" stroke="#5EC8E5" stroke-width="2" opacity="0.5"></circle>
+</svg>

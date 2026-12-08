@@ -1,0 +1,3 @@
+Save one photo per campus spot here, named exactly as in streetview/spots.js:
+gate.jpg, eblock.jpg, cse.jpg, library.jpg, hostel.jpg, cafeteria.jpg, parking.jpg
+Landscape photos look best (about 1200 x 700 px).
